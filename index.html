@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Druvith Tips 💀</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background-image: url("duvit.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      text-align: center;
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      border-radius: 15px;
+      z-index: 1;
+    }
+
+    #startBtn {
+      padding: 12px 24px;
+      font-size: 16px;
+      background-color: #00ffcc;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    #startBtn:hover {
+      background-color: #00ccaa;
+    }
+
+    #quote {
+      margin-top: 20px;
+      font-size: 20px;
+      display: none;
+    }
+
+    /* Jumpscare Image */
+    #jumpscare {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      z-index: 9999;
+    }
+
+    #jumpscare img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Flash effect */
+    #flash {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: red;
+      z-index: 9998;
+      animation: flash 0.1s infinite;
+    }
+
+    @keyframes flash {
+      0% { opacity: 0.1; }
+      50% { opacity: 0.8; }
+      100% { opacity: 0.1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Welcome to Tips Zone by Sreemanikandan</h1>
+    <p>Click to unlock ultimate trips and be patient...</p>
+    <button id="startBtn" onclick="startExperience()">Enter</button>
+    <p id="quote">Thankan chettande andi ninak oru tips illa poi oomb myre</p>
+  </div>
+
+  <!-- Flash screen -->
+  <div id="flash"></div>
+
+  <!-- Jumpscare image -->
+  <div id="jumpscare">
+    <img src="hq720.jpg" alt="BOO!">
+  </div>
+
+  <!-- Background music -->
+  <audio id="bgmusic" loop>
+    <source src="thankan.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Jumpscare scream -->
+  <audio id="scream">
+    <source src="scream.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function startExperience() {
+      const music = document.getElementById("bgmusic");
+      const quote = document.getElementById("quote");
+      const button = document.getElementById("startBtn");
+
+      music.play();
+      button.style.display = "none";
+      quote.style.display = "block";
+
+      setTimeout(() => {
+        document.getElementById("flash").style.display = "block";
+        document.getElementById("jumpscare").style.display = "block";
+        document.getElementById("scream").play();
+      }, 5000); // Trigger after 5 seconds
+    }
+  </script>
+
+</body>
+</html>
